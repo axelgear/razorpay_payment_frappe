@@ -139,11 +139,16 @@ app_include_js = [
 # ---------------
 # Hook on document methods and events
 
-doc_events = {
-    "Quotation": {
-        "on_submit": "razorpay_frappe.quotation_events.handle_quotation_submit",
-    },
- }
+# Razorpay payment links are no longer used. Creating one on every Quotation
+# submit only made submits wait on a failing Razorpay call and logged
+# "Payment link creation failed: Authentication failed". Re-enable by
+# restoring this hook. (ZohoCliq settings/notifications in this app are not
+# affected.)
+# doc_events = {
+#     "Quotation": {
+#         "on_submit": "razorpay_frappe.quotation_events.handle_quotation_submit",
+#     },
+# }
 
 # Scheduled Tasks
 # ---------------
